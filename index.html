@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Learning Path Generator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:90%;
+    max-width:600px;
+    background:#1e293b;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,255,255,0.2);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#06b6d4;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#0891b2;
+}
+
+#result{
+    margin-top:20px;
+    background:#334155;
+    padding:15px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🚀 AI Learning Path Generator</h1>
+
+    <input type="text" id="skill" placeholder="Enter Skill (Python, Flutter, AI etc.)">
+
+    <select id="level">
+        <option>Beginner</option>
+        <option>Intermediate</option>
+        <option>Advanced</option>
+    </select>
+
+    <button onclick="generatePath()">Generate Learning Path</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function generatePath(){
+
+let skill = document.getElementById("skill").value;
+let level = document.getElementById("level").value;
+
+if(skill===""){
+    alert("Please enter a skill");
+    return;
+}
+
+document.getElementById("result").innerHTML=
+`
+<h2>📚 Learning Path for ${skill}</h2>
+<p><b>Level:</b> ${level}</p>
+<br>
+
+<h3>Week 1</h3>
+<p>Learn fundamentals of ${skill}</p>
+
+<h3>Week 2</h3>
+<p>Practice core concepts and examples</p>
+
+<h3>Week 3</h3>
+<p>Build a mini project using ${skill}</p>
+
+<h3>Week 4</h3>
+<p>Create a final project and prepare portfolio</p>
+
+<br>
+<p>✅ Congratulations! Your roadmap is ready.</p>
+`;
+}
+</script>
+
+</body>
+</html>
